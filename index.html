@@ -131,7 +131,7 @@ tr.click:hover td{background:var(--soft)}
 .hb .fl.ok{background:var(--red)}
 .hb .br>div:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .cmp td,.cmp th{padding:6px 8px;font-size:16px}
-.mt th,.mt td{font-size:15px;padding:8px 8px}
+.mt th,.mt td{font-size:16px;padding:9px 10px}
 .slide>.grid>.card{display:flex;flex-direction:column;justify-content:center}
 .slide>.grid>div:not(.card):not(.mapbox):not(.scroll){display:flex;flex-direction:column;justify-content:center}
 .card.st{justify-content:flex-start}
@@ -485,6 +485,22 @@ long["rank_aggregate"] = long.groupby("ward").rank_sum.rank(method="min")</pre>
 
 
 
+
+<section class="slide" data-time="backup" data-sec="Appendix" data-who="All" data-notes="Backup for questions: the whole method on one page.">
+ <p class="kick">Appendix</p>
+ <h2>Methodology at a glance</h2>
+ <div class="scroll card" style="margin-top:6px;padding:10px 22px"><table class="mt"><thead><tr><th>Step</th><th>Datasets used</th><th>Techniques</th><th>Result</th></tr></thead><tbody>
+ <tr><td><b>1. Read counts</b></td><td>ACOG FY19, 21, 23, 25, 26 workbooks</td><td>regex parse of count text; header mapping file for renamed columns</td><td>498 of 500 rows read; 5 typos fixed</td></tr>
+ <tr><td><b>2. Highest volume</b></td><td>Count text plus dated "Latest" column</td><td>sort_values + groupby().first()</td><td>204 locations; 105 where highest is not newest</td></tr>
+ <tr><td><b>3. Lanes and capacity</b></td><td>Aerial photos, ACOG Table 1</td><td>lane review sheet; capacity lookup by lanes and median at LOS C</td><td>204 lanes checked, 45 differ from City map; 17 segments over v/c 1.0</td></tr>
+ <tr><td><b>4. Segments</b></td><td>City street centerlines, road class</td><td>shapely intersection, substring cut, sanity checks; arterials only</td><td>163 segments: 145 cut, 13 reviewed, 3 traced, 2 stand-in</td></tr>
+ <tr><td><b>5. Wards</b></td><td>City council ward map</td><td>length of each line inside each ward; boundary rule</td><td>213 ward entries; 44 in two wards, 3 in three</td></tr>
+ <tr><td><b>6. Collisions</b></td><td>Police file, 23,595 rows</td><td>At / From placement along the crash's own road; GPS as a check; STRtree lookups</td><td>8,941 crashes counted; every row given an outcome</td></tr>
+ <tr><td><b>7. Rank</b></td><td>Results of steps 1 to 6</td><td>groupby ward, rank(method="min"), rank sum</td><td>24 lists, 631 ranked rows</td></tr>
+ <tr><td><b>8. Check and export</b></td><td>Saved workbook and CSV</td><td>four independent re-checks; openpyxl workbook</td><td>Excel with 24 tabs, CSV for Power BI, this deck</td></tr>
+ </tbody></table></div>
+ <p class="tiny" style="margin-top:14px;font-size:16px">Tools: Python in Google Colab (pandas, shapely, openpyxl), Power BI, and this browser deck. Capacity uses ACOG LOS C throughout.</p>
+</section>
 
 <div class="foot"><img class="lgOU" alt="OU Price College of Business"><img class="lgCity" alt="City of Norman"><span class="sp"></span><span id="count"></span></div>
 </div></div>
